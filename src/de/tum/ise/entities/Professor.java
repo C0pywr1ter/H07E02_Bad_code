@@ -6,31 +6,22 @@ public class Professor extends Person{
 
 
 
-    private String persNr;
+    private String personalNumber;
 
-    public Professor(String name, int age, String email, String persNr) {
+    public Professor(String name, int age, String email, String personalNumberr) {
         super(name, age, email);
-        this.persNr = persNr;
+        this.personalNumber = personalNumberr;
 
     }
 
     public String getPersNr() {
-        return persNr;
+        return personalNumber;
     }
 
 
 
 
 
-    @Override
-    public String toString() {
-        return "Student{" +
-                "matrNr='" + persNr + '\'' +
-                ", name='" + name + '\'' +
-                ", age=" + age +
 
-                ", email='" + email + '\'' +
-                '}';
-    }
 }
 

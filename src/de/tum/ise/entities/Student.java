@@ -24,14 +24,5 @@ public class Student extends Person{
 
 
 
-    @Override
-    public String toString() {
-        return "Student{" +
-                "matrNr='" + matrNr + '\'' +
-                ", name='" + name + '\'' +
-                ", age=" + age +
-                ", semester=" + semester +
-                ", email='" + email + '\'' +
-                '}';
-    }
+
 }

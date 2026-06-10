@@ -18,14 +18,14 @@ public class ExamManagementService {
       
     //TODO Task 5:throw NoSuchElementException when some objects are not found
     public Student getStudentByMatrNr(String matrNr) {
-        if (studentRepository.getStudentByMatrNr(matrNr) == null) {
+        if (studentRepository.getStudentByMatrNr(matrNr) == null || matrNr == null) {
             throw new NoSuchElementException("MatrNr cannot be null");
         }
         return studentRepository.getStudentByMatrNr(matrNr);
     }
 
     public void registerStudent(Student student) {
-        if (studentIsNotNull(student)) {
+        if (student != null) {
             studentRepository.addStudent(student);
             System.out.println("Student has been registered successfully.");
         }
@@ -38,7 +38,7 @@ public class ExamManagementService {
 
     //TODO Task 5: Implement the method and throw NoSuchElementException when some objects are not found
     public Exam getExamById(Long id) {
-        if (examRepository.getExamById(id) == null) {
+        if (examRepository.getExamById(id) == null || id == null) {
             throw new NoSuchElementException("Exam ID cannot be null");
         }
         return examRepository.getExamById(id);
@@ -54,7 +54,5 @@ public class ExamManagementService {
     }
 
     // Helper function
-    boolean studentIsNotNull(Student student) {
-        return student != null;
-    }
+
 }

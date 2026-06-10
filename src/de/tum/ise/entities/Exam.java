@@ -7,16 +7,16 @@ import java.util.List;
 public class Exam {
     private Long id;
     private LocalDate date;
-    private String s;
-    private Professor professor;
-    private List<Student> students;
+    private String subject;
+    private Professor supervisingProfessor;
+    private List<Student> participatingStudents;
 
-    public Exam(final Long id, final LocalDate date, final String s, final Professor professor) {
+    public Exam(final Long id, final LocalDate date, final String subject, final Professor supervisingProfessor) {
         this.id = id;
         this.date = date;
-        this.s = s;
-        this.professor = professor;
-        this.students = new ArrayList<>();
+        this.subject = subject;
+        this.supervisingProfessor = supervisingProfessor;
+        this.participatingStudents = new ArrayList<>();
     }
 
     public Long getId() {
@@ -28,22 +28,22 @@ public class Exam {
     }
 
     public String getSubject() {
-        return s;
+        return subject;
     }
 
     public Professor getSupervisingProfessor() {
-        return professor;
+        return supervisingProfessor;
     }
 
     public List<Student> getParticipatingStudents() {
-        return students;
+        return participatingStudents;
     }
 
     public void addStudent(Student student) {
-        this.students.add(student);
+        this.participatingStudents.add(student);
     }
 
     public void removeStudent(Student student) {
-        this.students.remove(student);
+        this.participatingStudents.remove(student);
     }
 }
