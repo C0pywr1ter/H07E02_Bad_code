@@ -25,13 +25,18 @@ public class ExamManagementService {
     }
 
     public void registerStudent(Student student) {
-        if (student != null) {
+        if(student == null) {
+            throw new NoSuchElementException("Student cannot be null");
+        }
+
             studentRepository.addStudent(student);
             System.out.println("Student has been registered successfully.");
-        }
     }
 
     public void removeStudentByMatrNr(String matrNr) {
+        if (studentRepository.getStudentByMatrNr(matrNr) == null || matrNr == null) {
+            throw new NoSuchElementException("MatrNr cannot be null");
+        }
         studentRepository.removeStudentByMatrNr(matrNr);
         System.out.println("Student has been removed successfully.");
     }
@@ -46,13 +51,19 @@ public class ExamManagementService {
 
     public void registerExam(Exam exam)
     {
+        if (exam == null) {
+            throw new NoSuchElementException("Exam cannot be null");
+        }
         examRepository.registerExam(exam);
     }
 
     public void removeExamById(Long id) {
+        if (examRepository.getExamById(id) == null || id == null) {
+            throw new NoSuchElementException("Exam ID cannot be null");
+        }
         examRepository.removeExamById(id);
     }
 
-    // Helper function
+
 
 }
