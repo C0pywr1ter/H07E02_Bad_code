@@ -17,12 +17,9 @@ public class ExamManagementService {
     }
 
     public Student getStudentByMatrNr(String matrNr) {
-
         if (matrNr == null) {
             throw new NoSuchElementException("MatrNr cannot be null");
         }
-
-
         Student student = studentRepository.getStudentByMatrNr(matrNr);
         if (student == null) {
             throw new NoSuchElementException("Student not found");
@@ -31,7 +28,9 @@ public class ExamManagementService {
     }
 
     public void registerStudent(Student student) {
-
+        if (student == null) {
+            throw new NoSuchElementException("Student cannot be null");
+        }
         studentRepository.addStudent(student);
         System.out.println("Student has been registered successfully.");
     }
@@ -40,12 +39,10 @@ public class ExamManagementService {
         if (matrNr == null) {
             throw new NoSuchElementException("MatrNr cannot be null");
         }
-
         Student student = studentRepository.getStudentByMatrNr(matrNr);
         if (student == null) {
             throw new NoSuchElementException("Student not found");
         }
-
         studentRepository.removeStudentByMatrNr(matrNr);
         System.out.println("Student has been removed successfully.");
     }
@@ -54,7 +51,6 @@ public class ExamManagementService {
         if (id == null) {
             throw new NoSuchElementException("Exam ID cannot be null");
         }
-
         Exam exam = examRepository.getExamById(id);
         if (exam == null) {
             throw new NoSuchElementException("Exam not found");
@@ -63,7 +59,9 @@ public class ExamManagementService {
     }
 
     public void registerExam(Exam exam) {
-
+        if (exam == null) {
+            throw new NoSuchElementException("Exam cannot be null");
+        }
         examRepository.registerExam(exam);
     }
 
@@ -71,12 +69,10 @@ public class ExamManagementService {
         if (id == null) {
             throw new NoSuchElementException("Exam ID cannot be null");
         }
-
         Exam exam = examRepository.getExamById(id);
         if (exam == null) {
             throw new NoSuchElementException("Exam not found");
         }
-
         examRepository.removeExamById(id);
     }
 }
