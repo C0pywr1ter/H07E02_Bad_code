@@ -18,7 +18,7 @@ public class ExamManagementService {
       
     //TODO Task 5:throw NoSuchElementException when some objects are not found
     public Student getStudentByMatrNr(String matrNr) {
-        if (studentRepository.getStudentByMatrNr(matrNr) == null || matrNr == null) {
+        if (matrNr == null || studentRepository.getStudentByMatrNr(matrNr) == null) {
             throw new NoSuchElementException("MatrNr cannot be null");
         }
         return studentRepository.getStudentByMatrNr(matrNr);
@@ -34,8 +34,8 @@ public class ExamManagementService {
     }
 
     public void removeStudentByMatrNr(String matrNr) {
-        if (studentRepository.getStudentByMatrNr(matrNr) == null || matrNr == null) {
-            throw new NoSuchElementException("MatrNr cannot be null");
+        if (matrNr == null || studentRepository.getStudentByMatrNr(matrNr) == null) {
+            throw new NoSuchElementException("MatrNr cannot be null or student not found");
         }
         studentRepository.removeStudentByMatrNr(matrNr);
         System.out.println("Student has been removed successfully.");
@@ -43,8 +43,8 @@ public class ExamManagementService {
 
     //TODO Task 5: Implement the method and throw NoSuchElementException when some objects are not found
     public Exam getExamById(Long id) {
-        if (examRepository.getExamById(id) == null || id == null) {
-            throw new NoSuchElementException("Exam ID cannot be null");
+        if (id == null || examRepository.getExamById(id) == null) {
+            throw new NoSuchElementException("Exam ID cannot be null or exam not found");
         }
         return examRepository.getExamById(id);
     }
@@ -58,8 +58,8 @@ public class ExamManagementService {
     }
 
     public void removeExamById(Long id) {
-        if (examRepository.getExamById(id) == null || id == null) {
-            throw new NoSuchElementException("Exam ID cannot be null");
+        if (id == null || examRepository.getExamById(id) == null) {
+            throw new NoSuchElementException("Exam ID cannot be null or exam not found");
         }
         examRepository.removeExamById(id);
     }
