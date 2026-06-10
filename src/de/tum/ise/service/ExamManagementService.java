@@ -1,25 +1,30 @@
 package de.tum.ise.service;
 
 import de.tum.ise.entities.Exam;
-import de.tum.ise.entities.S;
+import de.tum.ise.entities.Student;
 import de.tum.ise.repository.ExamRepository;
-import de.tum.ise.repository.SRepo;
+import de.tum.ise.repository.StudentRepository;
+
+import java.util.NoSuchElementException;
 
 public class ExamManagementService {
     private ExamRepository examRepository;
-    private SRepo studentRepository;
+    private StudentRepository studentRepository;
 
-    public ExamManagementService(ExamRepository examRepository, SRepo studentRepository) {
+    public ExamManagementService(ExamRepository examRepository, StudentRepository studentRepository) {
         this.examRepository = examRepository;
         this.studentRepository = studentRepository;
     }
       
     //TODO Task 5:throw NoSuchElementException when some objects are not found
-    public S getStudentByMatrNr(String matrNr) {
+    public Student getStudentByMatrNr(String matrNr) {
+        if (studentRepository.getStudentByMatrNr(matrNr) == null) {
+            throw new NoSuchElementException("MatrNr cannot be null");
+        }
         return studentRepository.getStudentByMatrNr(matrNr);
     }
 
-    public void registerStudent(S student) {
+    public void registerStudent(Student student) {
         if (studentIsNotNull(student)) {
             studentRepository.addStudent(student);
             System.out.println("Student has been registered successfully.");
@@ -33,19 +38,23 @@ public class ExamManagementService {
 
     //TODO Task 5: Implement the method and throw NoSuchElementException when some objects are not found
     public Exam getExamById(Long id) {
-        throw new RuntimeException("Not yet implemented");
+        if (examRepository.getExamById(id) == null) {
+            throw new NoSuchElementException("Exam ID cannot be null");
+        }
+        return examRepository.getExamById(id);
     }
 
-    public void registerExam(Exam exam) {
-        throw new RuntimeException("Not yet implemented");
+    public void registerExam(Exam exam)
+    {
+        examRepository.registerExam(exam);
     }
 
     public void removeExamById(Long id) {
-        throw new RuntimeException("Not yet implemented");
+        examRepository.removeExamById(id);
     }
 
     // Helper function
-    boolean studentIsNotNull(S student) {
+    boolean studentIsNotNull(Student student) {
         return student != null;
     }
 }

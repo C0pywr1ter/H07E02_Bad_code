@@ -1,23 +1,23 @@
 package de.tum.ise.repository;
 
-import de.tum.ise.entities.S;
+import de.tum.ise.entities.Student;
 
 import java.util.HashMap;
 
-public class SRepo {
-    private HashMap<String, S> repo;
+public class StudentRepository {
+    private HashMap<String, Student> repo;
 
-    public SRepo() {
+    public StudentRepository() {
         this.repo = new HashMap<>();
     }
 
-    public S getStudentByMatrNr(String matrNr) {
+    public Student getStudentByMatrNr(String matrNr) {
         return this.repo.get(matrNr);
     }
 
     //TODO Task 3: Is key of the hashmap correct?
-    public void addStudent(S student) {
-        this.repo.put(null, student);
+    public void addStudent(Student student) {
+        this.repo.put(student.getMatrNr(), student);
     }
 
     public void removeStudentByMatrNr(String matrNr) {

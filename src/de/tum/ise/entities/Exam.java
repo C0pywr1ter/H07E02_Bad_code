@@ -8,15 +8,15 @@ public class Exam {
     private Long id;
     private LocalDate date;
     private String s;
-    private Prof sp;
-    private List<S> ps;
+    private Professor professor;
+    private List<Student> students;
 
-    public Exam(final Long id, final LocalDate date, final String s, final Prof sp) {
+    public Exam(final Long id, final LocalDate date, final String s, final Professor professor) {
         this.id = id;
         this.date = date;
         this.s = s;
-        this.sp = sp;
-        this.ps = new ArrayList<>();
+        this.professor = professor;
+        this.students = new ArrayList<>();
     }
 
     public Long getId() {
@@ -31,19 +31,19 @@ public class Exam {
         return s;
     }
 
-    public Prof getSupervisingProfessor() {
-        return sp;
+    public Professor getSupervisingProfessor() {
+        return professor;
     }
 
-    public List<S> getParticipatingStudents() {
-        return ps;
+    public List<Student> getParticipatingStudents() {
+        return students;
     }
 
-    public void addStudent(S student) {
-        this.ps.add(student);
+    public void addStudent(Student student) {
+        this.students.add(student);
     }
 
-    public void removeStudent(S student) {
-        this.ps.remove(student);
+    public void removeStudent(Student student) {
+        this.students.remove(student);
     }
 }
