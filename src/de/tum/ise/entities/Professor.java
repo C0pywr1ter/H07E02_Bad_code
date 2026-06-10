@@ -14,7 +14,7 @@ public class Professor extends Person{
 
     }
 
-    public String getPersNr() {
+    public String getPersonalNumber() {
         return personalNumber;
     }
 
